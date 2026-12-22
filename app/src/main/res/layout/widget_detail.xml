@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/widget_detail_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_widget_card"
+    android:orientation="vertical">
+
+    <TextView
+        android:id="@+id/tv_detail_header"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/bg_widget_header"
+        android:paddingHorizontal="14dp"
+        android:paddingVertical="6dp"
+        android:text="Thứ Ba, 22/12/2026"
+        android:textColor="#FFFFFF"
+        android:textSize="12sp"
+        android:textStyle="bold" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingHorizontal="14dp"
+        android:paddingVertical="8dp">
+
+        <TextView
+            android:id="@+id/tv_detail_solar_day"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:paddingEnd="14dp"
+            android:text="22"
+            android:textColor="#B3261E"
+            android:textSize="42sp"
+            android:textStyle="bold" />
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/tv_detail_lunar"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Âm lịch: 14/11 • Bính Ngọ"
+                android:textColor="#1E1B18"
+                android:textSize="13sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tv_detail_canchi"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Ngày Giáp Tý • Tháng Canh Tý"
+                android:textColor="#6B625A"
+                android:textSize="11sp" />
+
+            <TextView
+                android:id="@+id/tv_detail_quality"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:text="Hoàng đạo • Trực Thành • Đông chí"
+                android:textColor="#1B6B52"
+                android:textSize="11sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tv_detail_hours"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="3dp"
+                android:ellipsize="end"
+                android:maxLines="2"
+                android:text="Giờ tốt: Tý(23h) Sửu(1h) Mão(5h) Ngọ(11h)"
+                android:textColor="#1E1B18"
+                android:textSize="10sp" />
+
+            <TextView
+                android:id="@+id/tv_detail_note"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:text="Hỷ thần: Đông Bắc • Tài thần: Đông Nam"
+                android:textColor="#B3261E"
+                android:textSize="10sp" />
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>

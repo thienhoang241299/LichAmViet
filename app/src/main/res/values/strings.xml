@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Lịch Âm Việt</string>
+    <string name="widget_compact_name">Lịch Âm (Nhỏ 2x2)</string>
+    <string name="widget_detail_name">Lịch Âm &amp; Giờ Tốt (Vừa 4x2)</string>
+</resources>
