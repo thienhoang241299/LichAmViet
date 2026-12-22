@@ -17,6 +17,10 @@ object LichAmWidgetUpdater {
     fun updateAllWidgets(context: Context) {
         val manager = AppWidgetManager.getInstance(context)
 
+        val miniComponent = ComponentName(context, LichAmMiniWidget::class.java)
+        val miniIds = manager.getAppWidgetIds(miniComponent)
+        miniIds.forEach { updateMiniWidget(context, manager, it) }
+
         val compactComponent = ComponentName(context, LichAmCompactWidget::class.java)
         val compactIds = manager.getAppWidgetIds(compactComponent)
         compactIds.forEach { updateCompactWidget(context, manager, it) }
@@ -36,6 +40,29 @@ object LichAmWidgetUpdater {
             intent,
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
         )
+    }
+
+    fun updateMiniWidget(context: Context, manager: AppWidgetManager, widgetId: Int) {
+        val detail = VietnameseCalendarEngine.getTodayDetail()
+        val isGood = detail.quality == DayQuality.HOANG_DAO
+        val shortDow = if (detail.dayOfWeek == 1) "CN" else "T${detail.dayOfWeek}"
+        val views = RemoteViews(context.packageName, R.layout.widget_mini)
+
+        views.setTextViewText(R.id.tv_mini_solar_day, "%02d".format(detail.solarDay))
+        views.setTextViewText(R.id.tv_mini_dow, "$shortDow • T${detail.solarMonth}")
+        views.setTextViewText(
+            R.id.tv_mini_lunar,
+            "Âm ${detail.lunar.day}/${detail.lunar.month}${if (detail.lunar.isLeapMonth) "N" else ""}"
+        )
+        views.setTextViewText(R.id.tv_mini_canchi, detail.canChiDay)
+        views.setTextViewText(R.id.tv_mini_quality, if (isGood) "Hoàng đạo" else "Hắc đạo")
+        views.setTextColor(
+            R.id.tv_mini_quality,
+            Color.parseColor(if (isGood) "#1B6B52" else "#5C626E")
+        )
+        views.setOnClickPendingIntent(R.id.widget_mini_root, openAppPendingIntent(context))
+
+        manager.updateAppWidget(widgetId, views)
     }
 
     fun updateCompactWidget(context: Context, manager: AppWidgetManager, widgetId: Int) {
@@ -96,6 +123,12 @@ object LichAmWidgetUpdater {
         views.setOnClickPendingIntent(R.id.widget_detail_root, openAppPendingIntent(context))
 
         manager.updateAppWidget(widgetId, views)
+    }
+}
+
+class LichAmMiniWidget : AppWidgetProvider() {
+    override fun onUpdate(context: Context, appWidgetManager: AppWidgetManager, appWidgetIds: IntArray) {
+        appWidgetIds.forEach { LichAmWidgetUpdater.updateMiniWidget(context, appWidgetManager, it) }
     }
 }
 
